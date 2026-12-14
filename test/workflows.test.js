@@ -22,6 +22,39 @@ function python(cwd, args, success = true) {
 
 for (const locale of ['en', 'zh']) {
   const skills = join(root, 'plugins', 'peterflow-' + locale, 'skills');
+  test(`${locale}: retro merges continuations and counts only observed skill loads`, t => {
+    const dir = workspace(t);
+    const sampler = join(skills, 'dev-support/retro/scripts/session_usage.py');
+    const since = '2026-12-01T00:00:00+08:00';
+    const until = '2026-12-02T00:00:00+08:00';
+    const args = [sampler, '--workspace', dir, '--since', since, '--until', until];
+    const meta = { type: 'session_meta', payload: { id: 'one', cwd: dir, source: 'cli' } };
+    const item = (payload, timestamp = since) => ({ type: 'response_item', timestamp, payload });
+    const message = text => ({ type: 'message', role: 'user', content: [{ text }] });
+    const log = (...records) => records.map(record => JSON.stringify(record)).join('\n') + '\n';
+    const injected = item(message('<skill>\n<name>plan</name>\n</skill>'));
+    writeFileSync(join(dir, 'active.jsonl'), log(meta, injected, item(message('use $debug-expert')),
+      item(message('<skill><name>outside</name></skill>'), until)));
+    const more = log(meta, injected, item({ type: 'function_call_output', output: 'name: unrelated' }),
+      item({ type: 'custom_tool_call', call_id: 'c', input: 'cat /skills/implement/SKILL.md' }),
+      item({ type: 'custom_tool_call_output', call_id: 'c', output: [{ text: '---\nname: implement\n---' }] }),
+      item({ type: 'function_call', call_id: 'd', arguments: 'cat /skills/spec/SKILL.md' }),
+      item({ type: 'function_call_output', call_id: 'd', output: 'file missing' }));
+    writeFileSync(join(dir, 'child.jsonl'), log({ ...meta,
+      payload: { ...meta.payload, id: 'child', source: { subagent: {} } } }, injected));
+    writeFileSync(join(dir, 'other.jsonl'), log({ ...meta,
+      payload: { ...meta.payload, id: 'other', cwd: tmpdir() } }, injected));
+    writeFileSync(join(dir, 'more.jsonl'), more);
+    const files = ['active.jsonl', 'other.jsonl', 'child.jsonl'];
+    const expected = { plan: ['one'], implement: ['one'] };
+    assert.deepEqual(JSON.parse(python(dir, [...args, ...files, 'more.jsonl'])), expected);
+    const compressed = spawnSync('zstd', ['-qc'], { input: more });
+    if (compressed.error?.code === 'ENOENT') return t.diagnostic('zstd unavailable, archive branch untested');
+    assert.equal(compressed.status, 0);
+    writeFileSync(join(dir, 'more.jsonl.zst'), compressed.stdout);
+    assert.deepEqual(JSON.parse(python(dir, [...args, ...files, 'more.jsonl.zst'])), expected);
+  });
+
   test(`${locale}: task templates pass and a real dependency cycle fails`, t => {
     const dir = workspace(t);
     for (const id of ['tasks', 'tasks-pro']) {

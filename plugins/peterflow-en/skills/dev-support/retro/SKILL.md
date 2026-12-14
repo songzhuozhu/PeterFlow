@@ -1,12 +1,12 @@
 ---
 name: retro
-description: Review a specified development session on explicit request. Trace friction to today's workspace and propose verifiable improvements for the next run.
+description: On explicit request, review one session or a requested set of recent sessions. Trace friction to the current workspace and propose verifiable improvements.
 disable-model-invocation: true
 ---
 
 # Run a retrospective
 
-Read the requested session's primary material, or this session if none was specified. Identify what the user corrected, which commands ran and what happened. Follow the incident back to today's actual entry point. Prioritize improvements that still address the problem. For each give the evidence, smallest change and a way to verify it.
+For a review of recent use or multiple sessions, state the workspace and time window and follow [sampling across sessions](references/sessions.md). Otherwise use the named session or the current one. Inspect the user's corrections, commands and results. Separate changed requirements, execution mistakes and tool gaps. Follow the incident to today's entry point. Rank improvements by impact and give evidence, the smallest change and a way to verify it.
 
 Choose the relevant lines of inquiry:
 

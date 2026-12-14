@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Turn a feature idea or draft into testable requirements. Let the user describe it over several turns, with optional references. When they explicitly invite questions, probe the details and record agreed rules and scenarios in the same spec.
+description: Start or resume a requirements discussion, identify open decisions and turn a draft into testable requirements. Listen across turns. Ask questions only when invited and record decisions in the same spec.
 ---
 
 # Specify a feature
@@ -15,7 +15,7 @@ Let the user tell the story in their own order over as many turns as they need. 
 
 ## Probe the details when invited
 
-Revisit the whole conversation, including corrections and any references. Carry forward answers the user already gave. For facts about current behavior, check the relevant project docs, code or tests when available. Ask about choices that would change scope, business rules or acceptance.
+Before each question, revisit confirmed decisions and corrections. Check comparable entry points, constraints and tests. Cite established behavior directly and carry forward rules the user asked to reuse. Label analogies as recommendations until adopted. Ask only when the answer changes scope, business rules or acceptance. When no such choice remains, state the settled scope and end the interview.
 
 - Give two plausible results for the same input. A filter matches 73 records and the page shows 20. Which records should “export current results” include? If an adopted product rule settles this, cite it. If the rule is open, explain what exporting 20 or 73 would mean for the user. Give a recommendation and its basis when the evidence supports one.
 - Start with choices that determine which later questions apply. Ask independent questions together, wait for the answers, then follow the chosen branch. If the available information settles the behavior, say what is already clear.

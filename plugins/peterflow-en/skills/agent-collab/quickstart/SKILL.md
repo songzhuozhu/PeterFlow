@@ -7,7 +7,7 @@ description: Use when the user asks to sync a feature's development context into
 
 Find the topic's existing `quickstart.md`. New topics default to `.peterflow/specs/<topic>/quickstart.md`. Ordinary planning, implementation and wrap-up do not trigger this workflow.
 
-**Sync context.** Read the page and check its proposed next step against the original task and latest relevant receipt or artifact. If current, use it as written. If the task completed, reopened or changed prerequisites, follow later tasks and receipts until you reach an actionable step, a real blocker or final acceptance. Resolve conflicts with targeted code, commit or test evidence. Update the stale page first, then carry the verified goal, progress and next entry point into the current session. Continue only within the current task's scope.
+**Sync context.** Check the proposed next step against the original task. Across phases, start with the latest receipt for the relevant build and environment. Compare the status row and its evidence. Preserve accepted skips and what remains untested. If the page is current, use it as written. Otherwise follow later tasks and receipts to an actionable step, a real blocker or final acceptance. Resolve conflicts with targeted code, commit or test evidence. Update the stale page before continuing within the current task's scope.
 
 **Update the quickstart.** Verify recent decisions, tasks and evidence. Refresh the original page and finish with its path and what changed. Keep it to one screen: goal and decisions, last verified step and test scope, then the file or command to resume. Link detailed evidence using relative links. Preserve useful run instructions and human notes. Include the release condition or final acceptance when applicable.
 

@@ -2,6 +2,8 @@
 
 Include the phase and task IDs, workspace, task list and source decisions, acceptance, minimum read set, direct inputs, rules, relevant previous work, permitted writes and verification environment. For review include the entry snapshot and frozen phase changes. Without a baseline, describe the current-state review and its attribution limits. Hand the assignee only their role. The coordinator owns progress, subsequent assignments and Git operations.
 
+Pass only the inputs needed by this role. For a repair, include the finding, decision, reproduction and write scope. Link relevant sections of longer sources and logs. Highlight changed inputs before reusing evidence. Compact packets retain independent roles.
+
 ## Implementer
 
 Make the bounded change using current code and predecessor outputs. Keep prior work. Run relevant build or regression commands and report actual changed paths, results and remaining work. A repair packet includes the accepted finding and its basis. Before adding a dependency, abstraction or configuration, identify the unmet requirement. Use boundary parsing and local changes where sufficient. Check the diff for unrelated churn. Return the first failed call and minimum necessary extension if the fix leaves the write scope.
@@ -14,6 +16,8 @@ Read the frozen changes, requirements, relevant callers and standards. Report a 
 - **Requirements.** Look for observable conflicts or omissions within this phase. Check what would break if a suspected unnecessary change were removed. An intentional migration guide or required second implementation has a real consumer.
 
 For each finding include the trigger, location, impact, evidence and suggested correction. Separate actual defects from untested risks and future phases. A clean review identifies its scope. Read-only review leaves production code and task status to their owners.
+
+Before reporting a defect, try to disprove it using upstream constraints and existing assertions. Follow shared state through unchanged readers, writers and recovery. A fixture that bypasses a valid entry check cannot establish a reachable defect on its own.
 
 ## Tester
 

@@ -13,15 +13,19 @@ Follow the project's standards entry point to the current clauses cited by the p
 
 For a small edit, use the short plan. For a task list, honor both phase and task dependencies and confirm that the promised inputs exist. Continue legacy flat lists in place. Check completed items against the code and its evidence. Resolve a circular prose dependency by identifying which task delivers the artifact and which task consumes it for acceptance. A plan that explicitly calls for independent phases needs that execution capability.
 
-Trace the user entry point and reuse existing behavior. Choose the smallest change that covers acceptance and preserves existing callers. Use [the change comparison](references/minimal-change.md) before adding an abstraction, dependency, setting, fallback, documentation or test infrastructure. Respect requested refactors, tests and documentation. When the user narrows scope, adjust the diff. When asked to stop, stop writing and report the state.
+Start with the reference named by the user or a nearby implementation with the same responsibility. Trace one real input through the call, result and failure path. Reuse it when it meets the goal. Identify a failing acceptance case before diverging. Before adding validation, check caller and SDK guarantees. For example, trust a required field parsed by the request handler. If a queue bypasses it, parse the field at the queue boundary.
+
+Try the existing commands and options before changing shared code, builds or CI. Expand the diff only for an unmet acceptance criterion. Consult [the change comparison](references/minimal-change.md) for other tradeoffs. Treat line counts as estimates unless the user explicitly sets a limit. Keep code readable and report the measured diff. When the user narrows scope, adjust the diff. When asked to stop, stop writing and report the state.
 
 ## Verify the actual behavior
 
-Follow the project's test convention. For a defect, reproduce the original symptom or obtain an assertion that distinguishes it. For a CLI, run the real CLI and inspect exit status and output. Derive the expected result from a requirement or known example. Check that the target assertion ran. A text change may just need direct inspection.
+Follow the project's test convention. For a defect, reproduce the original symptom or obtain an assertion that distinguishes it. Repeat the original input after the fix and check a boundary that could disprove the fix, such as reordering the same elements for an ordering defect. For a CLI, run the real CLI and inspect exit status and output. Derive the expected result from a requirement or known example. Check that the target assertion ran. A text change may just need direct inspection.
 
 When fixing a project's routine check, run its normal command against the valid implementation and an isolated copy reproducing the original fault. The original assertion must fail and the command must return failure in that copy.
 
 For reusable evidence, record the working directory, input, expected and actual result, exit status and limitations. Identify the actual code, tests, contract and relevant configuration at execution time with a matching CI run, a snapshot or file digests (e.g. `shasum -a 256` before and after a run). Keep the relevant criteria separate from a task file that will receive progress updates. Rerun only checks affected by changed inputs. Historical results retain their original scope.
+
+Reuse a prior result only if the relevant changes, entry point, assertions, environment and build still match and the assertion covers the goal. Recheck affected behavior if evidence is missing or inputs changed. Mark checks that cannot run as unverified.
 
 ## Finish in the original plan
 

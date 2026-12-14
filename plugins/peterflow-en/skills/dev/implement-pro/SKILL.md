@@ -13,6 +13,8 @@ Inspect the worktree, index and existing work. Use entry snapshots to distinguis
 
 Choose a ready phase after checking actual predecessor outputs. Use [the role guide](references/roles.md) to select the material each assignee needs, including applicable current clauses and their exceptions. If installed, `context-handoff` can attach that material to the assignment. Use a fresh context for each implementation, fix, review and test assignment, without full chat history where supported. Serialize writers, including background jobs. Freeze inputs during read-only review. If independent agents are unavailable, preserve progress, give the user a minimal packet for a fresh session and report the blocked role. A change of role inside one chat cannot provide independent evidence.
 
+Check that a fresh assignee can locate the working directory, allowed scope, first entry point and acceptance basis from the packet alone. Fill only missing facts. Resume at the first gap in verified receipts, preserving independent implementation, review, testing and coordinator acceptance.
+
 ## Implement, review, test
 
 1. Capture entry state for the allowed paths. Have the implementer deliver the specific tasks and run relevant build or existing checks. Compare actual writes to the snapshot and the authorization. Include applicable [minimal-change criteria](references/minimal-change.md) when the design adds machinery.

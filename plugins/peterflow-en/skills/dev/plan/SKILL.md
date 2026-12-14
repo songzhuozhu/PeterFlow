@@ -11,7 +11,7 @@ Use the user's or project's standards entry point (default `.peterflow/standards
 
 When two plausible readings of the request give different results, find one input that distinguishes them. Use the requirement or a recorded decision to establish the expected result. If neither settles it, state what depends on that decision and what can proceed. Resolve implementation details from the code.
 
-Choose the workflow by the scope of the change and the difficulty of verifying it. Honor a workflow the user has selected.
+Choose the workflow by delivery dependencies and the depth of verification by the cost of a mistake. A one-line refund fix can use a short plan while still checking duplicate notifications, balances after failure and existing callers. If new dependencies require independent delivery, adapt the remaining plan and keep valid evidence. Honor the requested workflow, authority and acceptance criteria.
 
 | Change | What the next person needs |
 | --- | --- |

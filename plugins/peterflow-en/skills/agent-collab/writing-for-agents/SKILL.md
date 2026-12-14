@@ -51,6 +51,12 @@ Every step ends on a **completion criterion**, the condition that tells the agen
 
 The strongest criteria are both checkable and exhaustive.
 
+## One entry point for different models
+
+State the goal, authorization limits and acceptance criteria up front. Give a default path that can be followed directly. Allow shortcuts only on observable evidence such as a receipt for the same build, configuration and target assertion. Specify which work it replaces, what still needs checking and where to resume if evidence expires. Avoid routing by self-assessed model ability.
+
+Use a decision question and contrasting examples where errors recur. Link specialized procedures by trigger and delegate mechanical decisions to existing tools. Compare revisions on the same inputs and permissions for each model separately. Check scope violations, omissions and false positives before comparing cost.
+
 ## When to split
 
 Splitting one document into two spends one of the two loads, so split only when the cut earns it:
