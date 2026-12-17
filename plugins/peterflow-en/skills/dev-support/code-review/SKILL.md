@@ -30,10 +30,10 @@ For functional defects, establish reachability through a real entry point, a con
 
 Try to disprove each finding using upstream gates, actual call conditions and existing assertions. Drop refuted hypotheses. For re-review, input limits, extra steps, state changes, routing or replay, follow the relevant [operation example](references/operations.md).
 
-One reviewer can cover both dimensions. When two reviewers are useful and authorized, give each a separate context with the same frozen code and the sources for their assignment. Both work read-only. Reconcile differences in input version before combining conclusions.
+One reviewer can cover both dimensions. When assigned by another workflow, stay within the original read-only assignment without delegating again. For a standalone review, when two reviewers are useful, authorized and supported by the host, give each a separate context with the same frozen code and the sources for their assignment. Both work read-only. Reconcile differences in input version before combining conclusions.
 
 Give both conclusions and state whether they cover the whole change or only a subset. Rank findings by impact across both dimensions, reporting each once with its location, evidence, effect and correction. When the user requested comparison or questioned unnecessary work, explain the key differences even on a clean review. Cite the precedent, the gap and the reason to keep the change. State coverage gaps.
 
 On re-review keep issue numbers, distinguish resolved, open and superseded findings, and list new ones. Check the original trigger and adjacent boundaries after a fix. Moving the same behavior to another layer leaves the issue open.
 
-Report read-only by default. When authorized to fix, retain the original findings and triggering cases. Save a report only on request. Do not stage, commit or push automatically. When another workflow uses these checks, follow its existing review assignment and read-only scope.
+Report read-only by default. When authorized to fix, retain the original findings and triggering cases. Save a report only on request. Do not stage, commit or push automatically.

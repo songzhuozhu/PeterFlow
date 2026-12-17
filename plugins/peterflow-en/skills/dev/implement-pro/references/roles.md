@@ -1,6 +1,6 @@
 # Phase roles
 
-Include the phase and task IDs, workspace, task list and source decisions, acceptance, minimum read set, direct inputs, rules, relevant previous work, permitted writes and verification environment. For review include the entry snapshot and frozen phase changes. Without a baseline, describe the current-state review and its attribution limits. Hand the assignee only their role. The coordinator owns progress, subsequent assignments and Git operations.
+Include the phase and task IDs, workspace, task list and source decisions, acceptance, minimum read set, direct inputs, rules, relevant previous work, permitted writes and verification environment. For review include the entry snapshot and frozen phase changes. Without a baseline, describe the current-state review and its attribution limits. Pass only the guidance for the assigned role. When continuing that role within a phase, send the current goal, permitted scope, changed inputs and superseded decisions. Re-review still needs the full change since task entry and the latest delta. The coordinator owns progress, subsequent assignments and Git operations.
 
 Pass only the inputs needed by this role. For a repair, include the finding, decision, reproduction and write scope. Link relevant sections of longer sources and logs. Highlight changed inputs before reusing evidence. Compact packets retain independent roles. Preserve the scope of user corrections and any named precedent. Identify the required outcome, binding technical constraints and proposals still open to change.
 
@@ -15,11 +15,11 @@ Compare the plan with the existing path. Which additional inputs get rejected? W
 
 **When the user requests consultation before diverging**, trace each departure to a user decision covering that difference. Proposals, acceptance examples and general instructions to follow a spec cannot waive that request. Return unresolved differences to the coordinator together, comparing reuse with departure. Continue undisputed work without silently changing the contract.
 
-Compare the diff with the reference or local conventions. Check the reason for each addition, omission or change in idiom. Revisit the whole task for a corrected assumption. Preserve prior work and remove your incidental edits. Run relevant builds or regressions. Report paths, necessary differences, results and gaps. If the fix exceeds scope, return the blocked call and minimum extension.
+Compare the diff with the reference or local conventions. Check the reason for each addition, omission or change in idiom. Revisit the whole task for a corrected assumption. Preserve prior work and remove your incidental edits. Run only the builds or regressions authorized at this point. Report paths, necessary differences, results and gaps. If the fix exceeds scope, return the blocked call and minimum extension.
 
-## Reviewer
+## Built-in reviewer
 
-Review only the authorized frozen material. When `code-review` is available, read its evidence and re-review methods in `SKILL.md` and use relevant operation examples. Keep the current assignment without adding another review. The following checks also work with this skill alone.
+Use only when `code-review` is absent. Review the authorized frozen material read-only.
 
 1. **Scope.** Use the full change since task entry to judge the task and the latest delta to locate edits. Start from user instructions, corrections and active contracts. Reuse conclusions only while scope, assumptions and relevant callers still match. Reopen affected paths even if their lines have not changed. Limit a partial review or one missing inputs to its actual coverage.
 2. **Design and code.** Compare each responsibility with the user’s reference. With few precedents, infer boundaries from callers, neighboring methods and data access. On the same input compare limits, errors, reads, wrappers, writes and failure effects. Check additions and lost safeguards. What agreed result would reuse break? Several documents repeating a proposal cannot establish necessity. Leave unconfirmed departures open when the user required prior consultation. Do not give unconditional approval.
@@ -35,12 +35,12 @@ Use the requested user entry point and expected result. Reuse existing tests. Ad
 
 From the workspace root run `python3 <skill-dir>/scripts/check_review.py inputs src/export.py tests/test_export.py`, substituting the reviewed files. Capture the digests at review time and compare them again when review returns. Preserve entry snapshots and original role receipts. Include relevant contracts and configuration, and separate frozen acceptance text from progress that will be updated.
 
-Use the two existing conclusions to record the method actually used, coverage and key evidence. The coordinator checks the original report before accepting it. Matching hashes or a delta with no new issues cannot close earlier findings. Record unresolved differences in `findings`.
+In the existing receipt, identify the route actually used (`code-review` or built-in) and retain both conclusions, scope and key evidence. The coordinator checks the original report before accepting it. Matching hashes or a delta with no new issues cannot close earlier findings. Record unresolved differences in `findings`.
 
 ```json
 {"phase":"P002","reviewer":"review-session-id","standards":"rules checked and conclusion","requirements":"entry point and conclusion","inputs":{"src/export.py":"digest-at-review"},"findings":[]}
 ```
 
-For each issue record `issue`, `decision` and `reason`. A dismissed finding uses `"decision":"dismissed"` with a specific reason. Preserve pending and accepted findings in their original receipt. After a fix, request a fresh review and retain the earlier evidence.
+For each issue record `issue`, `decision` and `reason`. A dismissed finding uses `"decision":"dismissed"` with a specific reason. Preserve pending and accepted findings in their original receipt. After a fix, return to the phase reviewer for a new receipt and retain earlier evidence.
 
-On resumption run `python3 <skill-dir>/scripts/check_review.py check receipt.json --phase P002` in the same workspace root. Resolve mismatches before reuse. A passing comparison covers the recorded inputs and adjudication only. The coordinator separately checks independent identities, omitted files and actual test evidence before updating the phase.
+On resumption run `python3 <skill-dir>/scripts/check_review.py check receipt.json --phase P002` in the same workspace root. For a changed digest, compare snapshots and keep the original digest. Resume with the original receipt and a verified self-check only for [eligible edits](../SKILL.md#implement-review-test). Otherwise re-review affected work. A passing comparison covers the recorded inputs and adjudication only. The coordinator separately checks independent identities, omitted files and actual test evidence before updating the phase.
