@@ -2,6 +2,9 @@
 
 | Before adding… | Ask | Evidence to act on |
 | --- | --- | --- |
+| A limit or moving a check | Who owns this guarantee? Which input would now be rejected and where? | A client batch size cannot establish a server limit. Check the actual contract and preserve authorization and state checks owned here. |
+| An extra lookup, preflight or change of defaults | What would remain after failure with existing writes and recovery? | For a failure on the last item, check database rollback, queued work and external effects. Require a specific gap before adding a stage or changing commit behavior. |
+
 | Neighboring cleanup | Which requested entry point still fails without it? | Follow the call chain. Leave unrelated naming, formatting and prior edits in place. |
 | An interface, factory or helper | Which current caller needs another implementation? Do these cases obey the same rule? | Use a direct implementation for a single case. Extract when callers share real behavior or an existing contract requires it. |
 | A dependency, setting or mode | What capability is missing today? Who needs the second value? | Prefer established project code and the standard library. Explain a necessary addition and its build or deployment cost. |

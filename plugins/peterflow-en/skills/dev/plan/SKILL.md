@@ -19,6 +19,10 @@ Choose the workflow by delivery dependencies and the depth of verification by th
 | Several behaviors within a module need separate implementation and checks | Settle the design and dependencies. Use `tasks` to split the work into phases, then `implement`. |
 | Several parts need independent delivery and acceptance plus a final check of the whole feature | Define boundaries, contracts and the combined check. Use `tasks-pro` to split the phases and `implement-pro` to execute them. |
 
+Start from the user's reference or a path with the same responsibility. Check results, errors and side effects. Without a direct precedent, infer responsibilities from callers, neighboring methods and data access. Follow local conventions and design only the missing behavior.
+
+For departures, identify a specific case the existing approach cannot handle and its source. Separate required constraints from design choices. For example, atomic failure calls for checking transaction boundaries and external effects. It does not by itself require a full validation pass before writing.
+
 Trace the proposed change through the real entry point. Identify the files, interfaces or data that change, consumers that must keep working, dependencies and the command or operation that will prove the result. Distinguish an expected observation from a test already run.
 
 Reuse the user's files and location. New plans can use [the plan outline](assets/plan.md) at `.peterflow/specs/<topic>/plan.md`. A small change can keep the requirement, plan and verification together. For larger work, add `design/` for a separate design, `references/` for source material, `verification/` for evidence, `delivery/` for deployable artifacts or `contracts/` for shared contracts only when writing an actual file. Link existing authorities and preserve content at conflicting paths.
